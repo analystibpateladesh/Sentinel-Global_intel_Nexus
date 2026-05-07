@@ -9,8 +9,56 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TradecraftRouteImport } from './routes/tradecraft'
+import { Route as StrategyRouteImport } from './routes/strategy'
+import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as OsintRouteImport } from './routes/osint'
+import { Route as NavyRouteImport } from './routes/navy'
+import { Route as MilitaryRouteImport } from './routes/military'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as AgenciesRouteImport } from './routes/agencies'
 import { Route as IndexRouteImport } from './routes/index'
 
+const TradecraftRoute = TradecraftRouteImport.update({
+  id: '/tradecraft',
+  path: '/tradecraft',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StrategyRoute = StrategyRouteImport.update({
+  id: '/strategy',
+  path: '/strategy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OsintRoute = OsintRouteImport.update({
+  id: '/osint',
+  path: '/osint',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NavyRoute = NavyRouteImport.update({
+  id: '/navy',
+  path: '/navy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MilitaryRoute = MilitaryRouteImport.update({
+  id: '/military',
+  path: '/military',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgenciesRoute = AgenciesRouteImport.update({
+  id: '/agencies',
+  path: '/agencies',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +67,144 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agencies': typeof AgenciesRoute
+  '/history': typeof HistoryRoute
+  '/military': typeof MilitaryRoute
+  '/navy': typeof NavyRoute
+  '/osint': typeof OsintRoute
+  '/resources': typeof ResourcesRoute
+  '/strategy': typeof StrategyRoute
+  '/tradecraft': typeof TradecraftRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agencies': typeof AgenciesRoute
+  '/history': typeof HistoryRoute
+  '/military': typeof MilitaryRoute
+  '/navy': typeof NavyRoute
+  '/osint': typeof OsintRoute
+  '/resources': typeof ResourcesRoute
+  '/strategy': typeof StrategyRoute
+  '/tradecraft': typeof TradecraftRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agencies': typeof AgenciesRoute
+  '/history': typeof HistoryRoute
+  '/military': typeof MilitaryRoute
+  '/navy': typeof NavyRoute
+  '/osint': typeof OsintRoute
+  '/resources': typeof ResourcesRoute
+  '/strategy': typeof StrategyRoute
+  '/tradecraft': typeof TradecraftRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/agencies'
+    | '/history'
+    | '/military'
+    | '/navy'
+    | '/osint'
+    | '/resources'
+    | '/strategy'
+    | '/tradecraft'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/agencies'
+    | '/history'
+    | '/military'
+    | '/navy'
+    | '/osint'
+    | '/resources'
+    | '/strategy'
+    | '/tradecraft'
+  id:
+    | '__root__'
+    | '/'
+    | '/agencies'
+    | '/history'
+    | '/military'
+    | '/navy'
+    | '/osint'
+    | '/resources'
+    | '/strategy'
+    | '/tradecraft'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgenciesRoute: typeof AgenciesRoute
+  HistoryRoute: typeof HistoryRoute
+  MilitaryRoute: typeof MilitaryRoute
+  NavyRoute: typeof NavyRoute
+  OsintRoute: typeof OsintRoute
+  ResourcesRoute: typeof ResourcesRoute
+  StrategyRoute: typeof StrategyRoute
+  TradecraftRoute: typeof TradecraftRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/tradecraft': {
+      id: '/tradecraft'
+      path: '/tradecraft'
+      fullPath: '/tradecraft'
+      preLoaderRoute: typeof TradecraftRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/strategy': {
+      id: '/strategy'
+      path: '/strategy'
+      fullPath: '/strategy'
+      preLoaderRoute: typeof StrategyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/osint': {
+      id: '/osint'
+      path: '/osint'
+      fullPath: '/osint'
+      preLoaderRoute: typeof OsintRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/navy': {
+      id: '/navy'
+      path: '/navy'
+      fullPath: '/navy'
+      preLoaderRoute: typeof NavyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/military': {
+      id: '/military'
+      path: '/military'
+      fullPath: '/military'
+      preLoaderRoute: typeof MilitaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agencies': {
+      id: '/agencies'
+      path: '/agencies'
+      fullPath: '/agencies'
+      preLoaderRoute: typeof AgenciesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,7 +217,25 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgenciesRoute: AgenciesRoute,
+  HistoryRoute: HistoryRoute,
+  MilitaryRoute: MilitaryRoute,
+  NavyRoute: NavyRoute,
+  OsintRoute: OsintRoute,
+  ResourcesRoute: ResourcesRoute,
+  StrategyRoute: StrategyRoute,
+  TradecraftRoute: TradecraftRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
