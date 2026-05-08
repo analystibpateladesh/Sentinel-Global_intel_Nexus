@@ -122,4 +122,19 @@
   }
   .hairline { border-color: color-mix(in oklab, var(--terminal) 30%, transparent); }
   .glow-terminal { box-shadow: 0 0 0 1px color-mix(in oklab, var(--terminal) 30%, transparent), 0 8px 40px -10px color-mix(in oklab, var(--terminal) 40%, transparent); }
+  .prose-intel h2 { font-family: var(--font-mono); color: var(--terminal); margin-top: 1.5em; margin-bottom: 0.5em; font-size: 0.95rem; letter-spacing: 0.05em; }
+  .prose-intel h3 { font-family: var(--font-mono); color: var(--amber); margin-top: 1em; font-size: 0.85rem; }
+  .prose-intel ul { list-style: square; padding-left: 1.25rem; }
+  .prose-intel li { margin: 0.25rem 0; }
+  .prose-intel p { margin: 0.5rem 0; line-height: 1.6; }
+  .prose-intel strong { color: var(--amber); }
+  .prose-intel code { font-family: var(--font-mono); background: var(--secondary); padding: 0 4px; border-radius: 2px; font-size: 0.85em; }
 }
+
+/* Leaflet dark tactical override */
+.leaflet-container { background: oklch(0.14 0.01 160); }
+.leaflet-tile { filter: hue-rotate(140deg) invert(0.92) brightness(0.85) contrast(1.1) saturate(0.6); }
+.leaflet-control-attribution { background: rgba(0,0,0,0.6) !important; color: #888 !important; font-size: 9px !important; }
+.leaflet-control-attribution a { color: #aaa !important; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--card); color: var(--foreground); border: 1px solid color-mix(in oklab, var(--terminal) 40%, transparent); }
+.leaflet-bar a { background: var(--card) !important; color: var(--terminal) !important; border-color: var(--border) !important; }
