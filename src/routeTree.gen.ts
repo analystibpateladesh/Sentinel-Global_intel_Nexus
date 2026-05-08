@@ -10,21 +10,29 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TradecraftRouteImport } from './routes/tradecraft'
+import { Route as StrategyRoomRouteImport } from './routes/strategy-room'
 import { Route as StrategyRouteImport } from './routes/strategy'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as OsintRouteImport } from './routes/osint'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as NavyRouteImport } from './routes/navy'
 import { Route as MilitaryRouteImport } from './routes/military'
+import { Route as InvestigationsRouteImport } from './routes/investigations'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AnalysisRouteImport } from './routes/analysis'
 import { Route as AgenciesRouteImport } from './routes/agencies'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as InvestigationsIdRouteImport } from './routes/investigations.$id'
 
 const TradecraftRoute = TradecraftRouteImport.update({
   id: '/tradecraft',
   path: '/tradecraft',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StrategyRoomRoute = StrategyRoomRouteImport.update({
+  id: '/strategy-room',
+  path: '/strategy-room',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StrategyRoute = StrategyRouteImport.update({
@@ -57,6 +65,11 @@ const MilitaryRoute = MilitaryRouteImport.update({
   path: '/military',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InvestigationsRoute = InvestigationsRouteImport.update({
+  id: '/investigations',
+  path: '/investigations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HistoryRoute = HistoryRouteImport.update({
   id: '/history',
   path: '/history',
@@ -82,6 +95,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InvestigationsIdRoute = InvestigationsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => InvestigationsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,13 +107,16 @@ export interface FileRoutesByFullPath {
   '/analysis': typeof AnalysisRoute
   '/auth': typeof AuthRoute
   '/history': typeof HistoryRoute
+  '/investigations': typeof InvestigationsRouteWithChildren
   '/military': typeof MilitaryRoute
   '/navy': typeof NavyRoute
   '/news': typeof NewsRoute
   '/osint': typeof OsintRoute
   '/resources': typeof ResourcesRoute
   '/strategy': typeof StrategyRoute
+  '/strategy-room': typeof StrategyRoomRoute
   '/tradecraft': typeof TradecraftRoute
+  '/investigations/$id': typeof InvestigationsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -103,13 +124,16 @@ export interface FileRoutesByTo {
   '/analysis': typeof AnalysisRoute
   '/auth': typeof AuthRoute
   '/history': typeof HistoryRoute
+  '/investigations': typeof InvestigationsRouteWithChildren
   '/military': typeof MilitaryRoute
   '/navy': typeof NavyRoute
   '/news': typeof NewsRoute
   '/osint': typeof OsintRoute
   '/resources': typeof ResourcesRoute
   '/strategy': typeof StrategyRoute
+  '/strategy-room': typeof StrategyRoomRoute
   '/tradecraft': typeof TradecraftRoute
+  '/investigations/$id': typeof InvestigationsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -118,13 +142,16 @@ export interface FileRoutesById {
   '/analysis': typeof AnalysisRoute
   '/auth': typeof AuthRoute
   '/history': typeof HistoryRoute
+  '/investigations': typeof InvestigationsRouteWithChildren
   '/military': typeof MilitaryRoute
   '/navy': typeof NavyRoute
   '/news': typeof NewsRoute
   '/osint': typeof OsintRoute
   '/resources': typeof ResourcesRoute
   '/strategy': typeof StrategyRoute
+  '/strategy-room': typeof StrategyRoomRoute
   '/tradecraft': typeof TradecraftRoute
+  '/investigations/$id': typeof InvestigationsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -134,13 +161,16 @@ export interface FileRouteTypes {
     | '/analysis'
     | '/auth'
     | '/history'
+    | '/investigations'
     | '/military'
     | '/navy'
     | '/news'
     | '/osint'
     | '/resources'
     | '/strategy'
+    | '/strategy-room'
     | '/tradecraft'
+    | '/investigations/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -148,13 +178,16 @@ export interface FileRouteTypes {
     | '/analysis'
     | '/auth'
     | '/history'
+    | '/investigations'
     | '/military'
     | '/navy'
     | '/news'
     | '/osint'
     | '/resources'
     | '/strategy'
+    | '/strategy-room'
     | '/tradecraft'
+    | '/investigations/$id'
   id:
     | '__root__'
     | '/'
@@ -162,13 +195,16 @@ export interface FileRouteTypes {
     | '/analysis'
     | '/auth'
     | '/history'
+    | '/investigations'
     | '/military'
     | '/navy'
     | '/news'
     | '/osint'
     | '/resources'
     | '/strategy'
+    | '/strategy-room'
     | '/tradecraft'
+    | '/investigations/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -177,12 +213,14 @@ export interface RootRouteChildren {
   AnalysisRoute: typeof AnalysisRoute
   AuthRoute: typeof AuthRoute
   HistoryRoute: typeof HistoryRoute
+  InvestigationsRoute: typeof InvestigationsRouteWithChildren
   MilitaryRoute: typeof MilitaryRoute
   NavyRoute: typeof NavyRoute
   NewsRoute: typeof NewsRoute
   OsintRoute: typeof OsintRoute
   ResourcesRoute: typeof ResourcesRoute
   StrategyRoute: typeof StrategyRoute
+  StrategyRoomRoute: typeof StrategyRoomRoute
   TradecraftRoute: typeof TradecraftRoute
 }
 
@@ -193,6 +231,13 @@ declare module '@tanstack/react-router' {
       path: '/tradecraft'
       fullPath: '/tradecraft'
       preLoaderRoute: typeof TradecraftRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/strategy-room': {
+      id: '/strategy-room'
+      path: '/strategy-room'
+      fullPath: '/strategy-room'
+      preLoaderRoute: typeof StrategyRoomRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/strategy': {
@@ -237,6 +282,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MilitaryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/investigations': {
+      id: '/investigations'
+      path: '/investigations'
+      fullPath: '/investigations'
+      preLoaderRoute: typeof InvestigationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/history': {
       id: '/history'
       path: '/history'
@@ -272,8 +324,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/investigations/$id': {
+      id: '/investigations/$id'
+      path: '/$id'
+      fullPath: '/investigations/$id'
+      preLoaderRoute: typeof InvestigationsIdRouteImport
+      parentRoute: typeof InvestigationsRoute
+    }
   }
 }
+
+interface InvestigationsRouteChildren {
+  InvestigationsIdRoute: typeof InvestigationsIdRoute
+}
+
+const InvestigationsRouteChildren: InvestigationsRouteChildren = {
+  InvestigationsIdRoute: InvestigationsIdRoute,
+}
+
+const InvestigationsRouteWithChildren = InvestigationsRoute._addFileChildren(
+  InvestigationsRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -281,12 +352,14 @@ const rootRouteChildren: RootRouteChildren = {
   AnalysisRoute: AnalysisRoute,
   AuthRoute: AuthRoute,
   HistoryRoute: HistoryRoute,
+  InvestigationsRoute: InvestigationsRouteWithChildren,
   MilitaryRoute: MilitaryRoute,
   NavyRoute: NavyRoute,
   NewsRoute: NewsRoute,
   OsintRoute: OsintRoute,
   ResourcesRoute: ResourcesRoute,
   StrategyRoute: StrategyRoute,
+  StrategyRoomRoute: StrategyRoomRoute,
   TradecraftRoute: TradecraftRoute,
 }
 export const routeTree = rootRouteImport
