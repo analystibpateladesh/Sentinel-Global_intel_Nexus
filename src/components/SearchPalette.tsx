@@ -7,7 +7,7 @@ import { militaryCategories } from "@/data/military";
 import { navyCategories } from "@/data/navy";
 import { tradecraftCategories } from "@/data/tradecraft";
 import { strategyCategories } from "@/data/strategy";
-import { resourcesCategories } from "@/data/resources";
+import { resourceCategories } from "@/data/resources";
 import type { ResourceCategory } from "@/components/ResourceGrid";
 
 interface Indexed {
@@ -43,7 +43,7 @@ function buildIndex(): Indexed[] {
     { section: "NAVY", cats: navyCategories },
     { section: "TRADECRAFT", cats: tradecraftCategories },
     { section: "STRATEGY", cats: strategyCategories },
-    { section: "RESOURCES", cats: resourcesCategories },
+    { section: "RESOURCES", cats: resourceCategories },
   ];
   const out: Indexed[] = [];
   for (const s of sources) {
