@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useState, useEffect } from "react";
 
 interface Props {
   eyebrow?: string;
@@ -9,10 +10,14 @@ interface Props {
 }
 
 export function PageShell({ eyebrow, title, description, classification = "UNCLASSIFIED // OPEN-SOURCE", children }: Props) {
+  const [fileId, setFileId] = useState("--------");
+  useEffect(() => {
+    setFileId(Math.random().toString(36).slice(2, 10).toUpperCase());
+  }, []);
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">
       <div className="font-mono text-[10px] tracking-widest text-muted-foreground flex justify-between border-b hairline pb-2 mb-6">
-        <span>FILE-ID // {Math.random().toString(36).slice(2, 10).toUpperCase()}</span>
+        <span suppressHydrationWarning>FILE-ID // {fileId}</span>
         <span className="text-amber">{classification}</span>
       </div>
       {eyebrow && <div className="font-mono text-xs text-terminal mb-2">// {eyebrow}</div>}
