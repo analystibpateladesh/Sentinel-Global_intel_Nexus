@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { PageShell } from "@/components/PageShell";
 import { Markdown } from "@/components/Markdown";
 import { strategyAnalysis } from "@/lib/ai.functions";
-import { Sparkles, Loader2, MapPin, Plus, Trash2 } from "lucide-react";
+import { Sparkles, Loader2, Trash2 } from "lucide-react";
 
 export const Route = createFileRoute("/strategy-room")({
   head: () => ({
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/strategy-room")({
 
 const StrategyMap = lazy(() => import("@/components/StrategyMap").then((m) => ({ default: m.StrategyMap })));
 
-export interface MapPin {
+export interface TacticalPin {
   id: string;
   lat: number;
   lng: number;

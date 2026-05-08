@@ -1,7 +1,7 @@
 import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import type { MapPin } from "@/routes/strategy-room";
+import type { TacticalPin } from "@/routes/strategy-room";
 
 function makeIcon(color: string) {
   return L.divIcon({
@@ -18,7 +18,7 @@ function ClickHandler({ onAdd }: { onAdd: (lat: number, lng: number) => void }) 
 }
 
 interface Props {
-  pins: MapPin[];
+  pins: TacticalPin[];
   onAdd: (lat: number, lng: number) => void;
   onRemove: (id: string) => void;
   types: ReadonlyArray<{ id: string; color: string; label: string }>;
