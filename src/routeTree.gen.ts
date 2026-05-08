@@ -13,9 +13,12 @@ import { Route as TradecraftRouteImport } from './routes/tradecraft'
 import { Route as StrategyRouteImport } from './routes/strategy'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as OsintRouteImport } from './routes/osint'
+import { Route as NewsRouteImport } from './routes/news'
 import { Route as NavyRouteImport } from './routes/navy'
 import { Route as MilitaryRouteImport } from './routes/military'
 import { Route as HistoryRouteImport } from './routes/history'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AnalysisRouteImport } from './routes/analysis'
 import { Route as AgenciesRouteImport } from './routes/agencies'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -39,6 +42,11 @@ const OsintRoute = OsintRouteImport.update({
   path: '/osint',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NavyRoute = NavyRouteImport.update({
   id: '/navy',
   path: '/navy',
@@ -52,6 +60,16 @@ const MilitaryRoute = MilitaryRouteImport.update({
 const HistoryRoute = HistoryRouteImport.update({
   id: '/history',
   path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalysisRoute = AnalysisRouteImport.update({
+  id: '/analysis',
+  path: '/analysis',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AgenciesRoute = AgenciesRouteImport.update({
@@ -68,9 +86,12 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/agencies': typeof AgenciesRoute
+  '/analysis': typeof AnalysisRoute
+  '/auth': typeof AuthRoute
   '/history': typeof HistoryRoute
   '/military': typeof MilitaryRoute
   '/navy': typeof NavyRoute
+  '/news': typeof NewsRoute
   '/osint': typeof OsintRoute
   '/resources': typeof ResourcesRoute
   '/strategy': typeof StrategyRoute
@@ -79,9 +100,12 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/agencies': typeof AgenciesRoute
+  '/analysis': typeof AnalysisRoute
+  '/auth': typeof AuthRoute
   '/history': typeof HistoryRoute
   '/military': typeof MilitaryRoute
   '/navy': typeof NavyRoute
+  '/news': typeof NewsRoute
   '/osint': typeof OsintRoute
   '/resources': typeof ResourcesRoute
   '/strategy': typeof StrategyRoute
@@ -91,9 +115,12 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/agencies': typeof AgenciesRoute
+  '/analysis': typeof AnalysisRoute
+  '/auth': typeof AuthRoute
   '/history': typeof HistoryRoute
   '/military': typeof MilitaryRoute
   '/navy': typeof NavyRoute
+  '/news': typeof NewsRoute
   '/osint': typeof OsintRoute
   '/resources': typeof ResourcesRoute
   '/strategy': typeof StrategyRoute
@@ -104,9 +131,12 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/agencies'
+    | '/analysis'
+    | '/auth'
     | '/history'
     | '/military'
     | '/navy'
+    | '/news'
     | '/osint'
     | '/resources'
     | '/strategy'
@@ -115,9 +145,12 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/agencies'
+    | '/analysis'
+    | '/auth'
     | '/history'
     | '/military'
     | '/navy'
+    | '/news'
     | '/osint'
     | '/resources'
     | '/strategy'
@@ -126,9 +159,12 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/agencies'
+    | '/analysis'
+    | '/auth'
     | '/history'
     | '/military'
     | '/navy'
+    | '/news'
     | '/osint'
     | '/resources'
     | '/strategy'
@@ -138,9 +174,12 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AgenciesRoute: typeof AgenciesRoute
+  AnalysisRoute: typeof AnalysisRoute
+  AuthRoute: typeof AuthRoute
   HistoryRoute: typeof HistoryRoute
   MilitaryRoute: typeof MilitaryRoute
   NavyRoute: typeof NavyRoute
+  NewsRoute: typeof NewsRoute
   OsintRoute: typeof OsintRoute
   ResourcesRoute: typeof ResourcesRoute
   StrategyRoute: typeof StrategyRoute
@@ -177,6 +216,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OsintRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/navy': {
       id: '/navy'
       path: '/navy'
@@ -196,6 +242,20 @@ declare module '@tanstack/react-router' {
       path: '/history'
       fullPath: '/history'
       preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analysis': {
+      id: '/analysis'
+      path: '/analysis'
+      fullPath: '/analysis'
+      preLoaderRoute: typeof AnalysisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/agencies': {
@@ -218,9 +278,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AgenciesRoute: AgenciesRoute,
+  AnalysisRoute: AnalysisRoute,
+  AuthRoute: AuthRoute,
   HistoryRoute: HistoryRoute,
   MilitaryRoute: MilitaryRoute,
   NavyRoute: NavyRoute,
+  NewsRoute: NewsRoute,
   OsintRoute: OsintRoute,
   ResourcesRoute: ResourcesRoute,
   StrategyRoute: StrategyRoute,
@@ -229,3 +292,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
