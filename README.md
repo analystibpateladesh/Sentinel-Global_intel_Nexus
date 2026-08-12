@@ -82,4 +82,4 @@ Configured for Cloudflare via `wrangler.jsonc` and `@cloudflare/vite-plugin` - `
 
 ## License
 
-No license specified yet - add one if you intend to open this up for others to use or contribute to.
+No license specified yet -open source.
