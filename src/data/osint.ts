@@ -28,6 +28,7 @@ export const osintCategories: ResourceCategory[] = [
       { name: "ThatsThem", url: "https://thatsthem.com", desc: "US people-search aggregator." },
       { name: "IntelTechniques Tools", url: "https://inteltechniques.com/tools/", desc: "Michael Bazzell's curated OSINT search forms.", tag: "HUB" },
       { name: "Epieos", url: "https://epieos.com", desc: "Email/phone → linked Google, social accounts." },
+      { name: "UserSearch", url: "https://usersearch.com/", desc: "Username, email and phone research combining public and premium data in one platform. Some username searches need no account; full access requires an account and premium data is paid.", tag: "FREEMIUM" },
       { name: "Holehe", url: "https://github.com/megadose/holehe", desc: "Check which sites an email is registered on." },
       { name: "GHunt", url: "https://github.com/mxrch/GHunt", desc: "Investigate Google accounts (email, Gaia ID)." },
     ],
